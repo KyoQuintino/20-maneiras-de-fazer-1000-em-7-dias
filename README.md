@@ -1,14 +1,34 @@
-# 20 Maneiras de Fazer R$ 1.000 em 7 Dias
+# 20 Maneiras de Fazer R$ 1.000,00 em 7 Dias
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+Landing page premium, cinematográfica e mobile-first para o e-book **“20 Maneiras de Fazer R$ 1.000,00 em 7 Dias — Guia Prático de Ideias para Gerar Renda Extra”**.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## O que está incluído
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+A página contém hero de vendas, capa visual gerada por IA, benefícios, mapa com as 20 ideias do e-book, mecanismo em quatro movimentos, seção de autor, placeholders honestos para depoimentos reais, oferta, bônus sugeridos, garantia, FAQ e CTAs de conversão.
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+O ativo visual principal está em `client/public/ebook-cover.png`. O preço, o link de checkout, os dados do autor, os depoimentos e as condições da garantia estão sinalizados como placeholders para atualização antes da publicação.
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+## Executar localmente
+
+```bash
+pnpm install
+pnpm dev:static
+```
+
+Para validar o bundle de produção:
+
+```bash
+pnpm check
+pnpm build:static
+```
+
+O preview local usa a porta `3000` por padrão. O projeto também preserva a estrutura React / Express / tRPC / Drizzle do starter WebDev para futuras integrações.
+
+## Estrutura principal
+
+- `client/src/pages/Home.tsx`: landing page e interações de FAQ/CTA.
+- `client/src/index.css`: sistema visual, responsividade e animações.
+- `client/public/ebook-cover.png`: capa do e-book.
+- `client/public/manus-routes.json`: manifesto da rota pública.
+- `app.config.ts`: identidade visual do projeto no WebDev.
+- `TODO.md`: critérios e dados que ainda precisam ser preenchidos.
