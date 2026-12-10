@@ -200,7 +200,7 @@ export default function Home() {
               <div className="hero-visual__halo" />
               <div className="book-shadow" />
               <div className="book-frame">
-                <img src="/ebook-cover.png" alt="Capa do e-book 20 Maneiras de Fazer R$ 1.000,00 em 7 Dias" />
+                <img src="ebook-cover.png" alt="Capa do e-book 20 Maneiras de Fazer R$ 1.000,00 em 7 Dias" />
                 <div className="book-fallback">
                   <span>GUIA PRÁTICO</span>
                   <strong>20 MANEIRAS<br />DE FAZER<br /><em>R$ 1.000,00</em><br />EM 7 DIAS</strong>
