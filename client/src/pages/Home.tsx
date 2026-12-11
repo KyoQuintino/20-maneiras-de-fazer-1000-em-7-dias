@@ -23,7 +23,7 @@ import {
   X,
 } from "lucide-react";
 
-const checkoutHref = "#checkout";
+const checkoutHref = "https://pay.kiwify.com.br/0gBihcN";
 
 const incomeIdeas = [
   { number: "01", name: "Água mineral", category: "Venda rápida", tone: "warm" },
@@ -99,7 +99,7 @@ const faqs = [
   {
     question: "Como vou receber o acesso?",
     answer:
-      "O fluxo de entrega será definido junto com o checkout. Por enquanto, o botão usa um placeholder para que o link real seja inserido assim que você enviar os dados finais.",
+      "Ao abrir o checkout, confira as informações de pagamento e as instruções de acesso apresentadas na própria página antes de concluir a compra.",
   },
 ];
 
@@ -124,11 +124,9 @@ function ButtonLink({
     <a
       className={`button-link ${secondary ? "button-link--secondary" : ""}`}
       href={checkoutHref}
-      onClick={(event) => {
-        event.preventDefault();
-        onClick?.();
-        scrollToId("checkout");
-      }}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
     >
       {children}
       <ArrowRight size={17} strokeWidth={1.8} />
@@ -301,7 +299,7 @@ export default function Home() {
         <section className="offer-section section-ink" id="oferta">
           <div className="container offer-grid">
             <div className="offer-copy"><SectionKicker light>A OFERTA</SectionKicker><h2>Um ponto de partida<br />para fazer <em>acontecer.</em></h2><p>Você recebe um guia direto para escolher uma ideia de renda extra e começar a colocar sua primeira possibilidade em teste.</p><div className="offer-includes"><div><Check size={16} /> E-book digital em PDF</div><div><Check size={16} /> 20 ideias organizadas por oportunidade</div><div><Check size={16} /> Orientações iniciais de divulgação</div><div><Check size={16} /> Acesso imediato após a confirmação</div></div></div>
-            <div className="offer-card" id="checkout"><div className="offer-card__label">CONDIÇÃO ESPECIAL DE LANÇAMENTO</div><h3>20 Maneiras de Fazer<br /><span>R$ 1.000,00 em 7 Dias</span></h3><div className="offer-price"><small>por apenas</small><strong>R$ XX,XX</strong><span>Preço a confirmar</span></div><div className="bonus-list"><div className="bonus-list__title">BÔNUS SUGERIDOS</div><div><BadgeCheck size={16} /> Checklist para validar sua ideia</div><div><BadgeCheck size={16} /> Planilha simples de custos e preço</div><div><BadgeCheck size={16} /> Roteiro de divulgação no WhatsApp</div></div><a className="offer-button" href="#checkout" onClick={(event) => event.preventDefault()}>Link de checkout em breve <ArrowRight size={18} /></a><div className="offer-safe"><LockKeyhole size={15} /> Compra segura via checkout</div></div>
+            <div className="offer-card" id="checkout"><div className="offer-card__label">CONDIÇÃO ESPECIAL DE LANÇAMENTO</div><h3>20 Maneiras de Fazer<br /><span>R$ 1.000,00 em 7 Dias</span></h3><div className="offer-price"><small>por apenas</small><strong>R$ XX,XX</strong><span>Preço a confirmar</span></div><div className="bonus-list"><div className="bonus-list__title">BÔNUS SUGERIDOS</div><div><BadgeCheck size={16} /> Checklist para validar sua ideia</div><div><BadgeCheck size={16} /> Planilha simples de custos e preço</div><div><BadgeCheck size={16} /> Roteiro de divulgação no WhatsApp</div></div><a className="offer-button" href={checkoutHref} target="_blank" rel="noopener noreferrer">Comprar pela Kiwify <ArrowRight size={18} /></a><div className="offer-safe"><LockKeyhole size={15} /> Compra segura via checkout</div></div>
           </div>
         </section>
 
